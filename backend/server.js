@@ -40,7 +40,10 @@ const shutdown = (signal) => {
   if (server) server.close(closeDb);
   else closeDb();
 };
-process.on('SIGTERM', () => shutdown('SIGTERM'));
+app.use(cors({
+  origin: ["https://servicehub-web-six.vercel.app", "http://localhost:5173"],
+  credentials: true
+}));
 process.on('SIGINT', () => shutdown('SIGINT'));
 
 // A forgotten error inside a promise should be logged, not silently ignored
