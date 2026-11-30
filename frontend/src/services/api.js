@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // One shared Axios instance. Every request starts with this base URL (from .env).
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL: import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '/api' : 'http://localhost:5000/api'),
   timeout: 30000, // free hosting can take a few seconds to wake up, so we wait up to 30 seconds
 });
 
