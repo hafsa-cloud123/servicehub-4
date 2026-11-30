@@ -1,0 +1,26 @@
+# Render "Blueprint": describes the backend service so it can be created from this file.
+# The step-by-step guide in docs/DEPLOYMENT.md also shows how to create the same service by hand,
+# which is the easier way for a first deployment.
+services:
+  - type: web
+    name: servicehub-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false          # you type this value in the Render dashboard (it is a secret)
+      - key: JWT_SECRET
+        generateValue: true  # Render creates a long random secret for you
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_URL
+        sync: false          # your Vercel address, for example https://servicehub.vercel.app
+      - key: APP_TIMEZONE
+        value: Asia/Karachi
